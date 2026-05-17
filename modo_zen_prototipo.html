@@ -1,0 +1,309 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --sage:#4A7C59;--sage-light:#E8F2EB;--sage-mid:#B8D9C0;
+    --stone:#6B6458;--stone-light:#F5F2EE;--stone-mid:#D4CEC7;
+    --cream:#FAF8F5;--ink:#2C2825;--mist:#9B9690;
+  }
+  .phone-wrap{display:flex;justify-content:center;padding:1.5rem 0 2rem}
+  .phone{width:320px;background:var(--cream);border-radius:40px;border:1.5px solid var(--stone-mid);overflow:hidden;min-height:620px;position:relative;font-family:'DM Sans',sans-serif}
+  .status-bar{display:flex;justify-content:space-between;padding:14px 20px 8px;font-size:11px;color:var(--mist);font-weight:500}
+  .screen{display:none;flex-direction:column;min-height:560px;animation:fadeIn 0.3s ease}
+  .screen.active{display:flex}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+  /* HOME */
+  .zen-home{padding:28px 24px 24px;flex:1;display:flex;flex-direction:column}
+  .greeting{font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);line-height:1.2;margin-bottom:4px}
+  .sub-greeting{font-size:13px;color:var(--mist);margin-bottom:28px;font-weight:300}
+  .energy-ring{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
+  .ring-container{position:relative;width:140px;height:140px;margin-bottom:12px}
+  .ring-container svg{width:140px;height:140px}
+  .ring-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+  .ring-number{font-family:'DM Serif Display',serif;font-size:32px;color:var(--ink)}
+  .ring-unit{font-size:11px;color:var(--mist);display:block;margin-top:2px}
+  .ring-caption{font-size:12px;color:var(--stone);text-align:center;font-weight:300}
+  .pause-btn{background:var(--sage);color:white;border:none;border-radius:20px;padding:16px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;letter-spacing:0.3px;transition:all 0.2s}
+  .pause-btn:active{transform:scale(0.97)}
+  .quick-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .quick-card{background:white;border:1px solid var(--stone-mid);border-radius:16px;padding:14px 12px;cursor:pointer;transition:all 0.2s}
+  .quick-card:active{background:var(--sage-light)}
+  .qc-icon{font-size:20px;margin-bottom:6px}
+  .qc-label{font-size:12px;color:var(--ink);font-weight:500}
+  .qc-sub{font-size:11px;color:var(--mist);margin-top:2px}
+
+  /* PAUSA */
+  .zen-pausa{padding:0;flex:1;display:flex;flex-direction:column}
+  .pausa-hero{background:var(--sage);padding:36px 24px 28px;text-align:center}
+  .pausa-title{font-family:'DM Serif Display',serif;font-size:22px;color:white;margin-bottom:6px}
+  .pausa-sub{font-size:12px;color:rgba(255,255,255,0.75);font-weight:300}
+  .timer-options{display:flex;gap:8px;justify-content:center;margin-top:20px}
+  .timer-opt{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);border-radius:20px;padding:8px 16px;color:white;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+  .timer-opt.selected,.timer-opt:hover{background:white;color:var(--sage)}
+  .pausa-body{padding:20px 24px;flex:1}
+  .act-label{font-size:12px;color:var(--mist);margin-bottom:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+  .act-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+  .act-item{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--stone-mid);border-radius:14px;padding:12px 14px;cursor:pointer;transition:all 0.2s}
+  .act-item.sel{border-color:var(--sage);background:var(--sage-light)}
+  .act-icon{font-size:18px;width:32px;text-align:center}
+  .act-text{flex:1}
+  .act-name{font-size:13px;font-weight:500;color:var(--ink)}
+  .act-desc{font-size:11px;color:var(--mist);margin-top:1px}
+  .act-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--stone-mid);display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all 0.2s}
+  .act-item.sel .act-check{background:var(--sage);border-color:var(--sage);color:white}
+  .start-pausa-btn{width:100%;background:var(--ink);color:white;border:none;border-radius:20px;padding:15px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s}
+
+  /* ACTIVA */
+  .zen-activa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center}
+  .breath-circle{width:140px;height:140px;border-radius:50%;background:var(--sage-light);border:2px solid var(--sage-mid);display:flex;align-items:center;justify-content:center;margin-bottom:24px;animation:breathe 4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1);background:var(--sage-light)}50%{transform:scale(1.15);background:var(--sage-mid)}}
+  .breath-text{font-family:'DM Serif Display',serif;font-size:16px;color:var(--sage);font-style:italic}
+  .act-timer{font-family:'DM Serif Display',serif;font-size:48px;color:var(--ink);margin-bottom:8px}
+  .act-sub{font-size:13px;color:var(--mist);margin-bottom:32px;font-weight:300}
+  .act-msg{font-size:14px;color:var(--stone);line-height:1.6;margin-bottom:28px;font-style:italic}
+  .fin-btn{background:white;border:1.5px solid var(--sage);color:var(--sage);border-radius:20px;padding:13px 32px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer}
+
+  /* DIARIO */
+  .zen-diario{padding:28px 24px;flex:1;display:flex;flex-direction:column}
+  .diario-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--ink);margin-bottom:6px}
+  .diario-sub{font-size:13px;color:var(--mist);margin-bottom:24px;font-weight:300;line-height:1.5}
+  .word-input{width:100%;border:none;border-bottom:2px solid var(--stone-mid);background:transparent;padding:12px 0;font-family:'DM Serif Display',serif;font-size:28px;color:var(--ink);outline:none;text-align:center;margin-bottom:28px}
+  .word-input:focus{border-bottom-color:var(--sage)}
+  .word-input::placeholder{color:var(--stone-mid)}
+  .mood-row{display:flex;gap:8px;justify-content:center;margin-bottom:24px}
+  .mood-opt{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--stone-mid);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:all 0.2s;background:white}
+  .mood-opt.sel{border-color:var(--sage);background:var(--sage-light)}
+  .hist-label{font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+  .hist-list{display:flex;flex-direction:column;gap:6px;flex:1}
+  .hist-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:white;border:1px solid var(--stone-mid);border-radius:12px}
+  .hist-dot{width:8px;height:8px;border-radius:50%;background:var(--sage)}
+  .hist-word{font-size:13px;color:var(--ink);flex:1}
+  .hist-date{font-size:11px;color:var(--mist)}
+  .guardar-btn{width:100%;background:var(--sage);color:white;border:none;border-radius:20px;padding:14px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;margin-top:16px}
+
+  /* PERMISO */
+  .zen-permiso{padding:28px 24px;flex:1;display:flex;flex-direction:column}
+  .permiso-card{background:var(--sage);border-radius:24px;padding:24px;color:white;margin-bottom:20px;text-align:center}
+  .perm-emoji{font-size:36px;margin-bottom:12px}
+  .perm-title{font-family:'DM Serif Display',serif;font-size:19px;margin-bottom:6px}
+  .perm-msg{font-size:13px;opacity:0.85;line-height:1.5;font-weight:300}
+  .perm-action{background:white;color:var(--sage);border:none;border-radius:16px;padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-top:16px}
+  .config-label{font-size:12px;color:var(--mist);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px}
+  .config-row{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid var(--stone-mid);border-radius:14px;padding:14px;margin-bottom:8px}
+  .cr-left{display:flex;align-items:center;gap:10px}
+  .cr-icon{font-size:16px;color:var(--sage)}
+  .cr-text{font-size:13px;color:var(--ink);font-weight:500}
+  .cr-sub{font-size:11px;color:var(--mist);margin-top:1px}
+  .toggle{width:38px;height:22px;background:var(--sage);border-radius:11px;position:relative;cursor:pointer}
+  .toggle::after{content:'';width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:3px;right:3px;transition:all 0.2s}
+  .toggle.off{background:var(--stone-mid)}
+  .toggle.off::after{right:auto;left:3px}
+  .stats-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .stat-mini{background:var(--sage-light);border-radius:14px;padding:12px;text-align:center}
+  .sm-num{font-family:'DM Serif Display',serif;font-size:22px;color:var(--sage)}
+  .sm-label{font-size:11px;color:var(--stone);margin-top:2px}
+
+  /* BOTTOM NAV */
+  .bottom-nav{display:flex;border-top:1px solid var(--stone-mid);background:white;padding:10px 0 16px}
+  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:all 0.2s}
+  .nav-icon{font-size:22px;color:var(--mist)}
+  .nav-label{font-size:10px;color:var(--mist)}
+  .nav-item.active .nav-icon,.nav-item.active .nav-label{color:var(--sage)}
+</style>
+
+<h2 class="sr-only">Prototipo Modo Zen — app de desconexión consciente para jóvenes que estudian y trabajan</h2>
+
+<div class="phone-wrap">
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+
+  <!-- HOME -->
+  <div class="screen active" id="s-home">
+    <div class="zen-home">
+      <div class="greeting">Hola, Andrea</div>
+      <div class="sub-greeting">¿Cómo vas hoy?</div>
+      <div class="energy-ring">
+        <div class="ring-container">
+          <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="#E8F2EB" stroke-width="10"/><circle cx="70" cy="70" r="58" fill="none" stroke="#4A7C59" stroke-width="10" stroke-dasharray="364 364" stroke-dashoffset="110" stroke-linecap="round" transform="rotate(-90 70 70)"/></svg>
+          <div class="ring-label"><span class="ring-number">3</span><span class="ring-unit">pausas hoy</span></div>
+        </div>
+        <div class="ring-caption">Tu meta diaria: 3 pausas — <strong style="color:var(--sage)">completada</strong></div>
+      </div>
+      <button class="pause-btn" onclick="show('s-pausa')">Necesito parar ahora</button>
+      <div class="quick-row">
+        <div class="quick-card" onclick="show('s-diario')">
+          <div class="qc-icon">📖</div>
+          <div class="qc-label">Diario de calma</div>
+          <div class="qc-sub">3 entradas esta semana</div>
+        </div>
+        <div class="quick-card" onclick="show('s-permiso')">
+          <div class="qc-icon">🔔</div>
+          <div class="qc-label">Permiso del día</div>
+          <div class="qc-sub">7:00 PM configurado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSA EXPRESS -->
+  <div class="screen" id="s-pausa">
+    <div class="zen-pausa">
+      <div class="pausa-hero">
+        <div class="pausa-title">Pausa Express</div>
+        <div class="pausa-sub">Elige cuánto tiempo tienes</div>
+        <div class="timer-options">
+          <div class="timer-opt selected">5 min</div>
+          <div class="timer-opt" onclick="selTimer(this)">10 min</div>
+          <div class="timer-opt" onclick="selTimer(this)">15 min</div>
+        </div>
+      </div>
+      <div class="pausa-body">
+        <div class="act-label">¿Qué tipo de pausa?</div>
+        <div class="act-list">
+          <div class="act-item sel" onclick="selAct(this)">
+            <div class="act-icon">🌬️</div>
+            <div class="act-text"><div class="act-name">Respiración guiada</div><div class="act-desc">Reduce el cortisol en minutos</div></div>
+            <div class="act-check">✓</div>
+          </div>
+          <div class="act-item" onclick="selAct(this)">
+            <div class="act-icon">🧘</div>
+            <div class="act-text"><div class="act-name">Estiramiento suave</div><div class="act-desc">Para el cuello y la espalda</div></div>
+            <div class="act-check">✓</div>
+          </div>
+          <div class="act-item" onclick="selAct(this)">
+            <div class="act-icon">🎵</div>
+            <div class="act-text"><div class="act-name">Música de fondo</div><div class="act-desc">Sonidos para concentrarse o descansar</div></div>
+            <div class="act-check">✓</div>
+          </div>
+          <div class="act-item" onclick="selAct(this)">
+            <div class="act-icon">👁️</div>
+            <div class="act-text"><div class="act-name">Descanso visual</div><div class="act-desc">Regla 20-20-20 para tus ojos</div></div>
+            <div class="act-check">✓</div>
+          </div>
+        </div>
+        <button class="start-pausa-btn" onclick="show('s-activa')">Iniciar pausa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSA ACTIVA -->
+  <div class="screen" id="s-activa">
+    <div class="zen-activa">
+      <div class="breath-circle"><div class="breath-text">respira</div></div>
+      <div class="act-timer" id="timer-display">5:00</div>
+      <div class="act-sub">Respiración guiada · 5 minutos</div>
+      <div class="act-msg">"Inhala 4 segundos.<br>Sostén 4 segundos.<br>Exhala 4 segundos."</div>
+      <button class="fin-btn" onclick="show('s-diario')">Terminar y registrar</button>
+    </div>
+  </div>
+
+  <!-- DIARIO -->
+  <div class="screen" id="s-diario">
+    <div class="zen-diario">
+      <div class="diario-title">Diario de calma</div>
+      <div class="diario-sub">Una palabra que describe cómo te sientes ahora mismo.</div>
+      <input class="word-input" placeholder="tranquila..." type="text" id="word-in"/>
+      <div class="mood-row">
+        <div class="mood-opt" onclick="selMood(this)">😔</div>
+        <div class="mood-opt" onclick="selMood(this)">😐</div>
+        <div class="mood-opt sel" onclick="selMood(this)">🙂</div>
+        <div class="mood-opt" onclick="selMood(this)">😌</div>
+        <div class="mood-opt" onclick="selMood(this)">😊</div>
+      </div>
+      <div class="hist-label">Esta semana</div>
+      <div class="hist-list">
+        <div class="hist-item"><div class="hist-dot"></div><div class="hist-word">aliviada</div><div class="hist-date">Hoy, 1:30 PM</div></div>
+        <div class="hist-item"><div class="hist-dot" style="background:#9B9690"></div><div class="hist-word">cansada</div><div class="hist-date">Ayer, 6:00 PM</div></div>
+        <div class="hist-item"><div class="hist-dot"></div><div class="hist-word">presente</div><div class="hist-date">Lun, 12:00 PM</div></div>
+      </div>
+      <button class="guardar-btn" onclick="show('s-home')">Guardar entrada</button>
+    </div>
+  </div>
+
+  <!-- PERMISO -->
+  <div class="screen" id="s-permiso">
+    <div class="zen-permiso">
+      <div class="permiso-card">
+        <div class="perm-emoji">🌿</div>
+        <div class="perm-title">Tu permiso del día</div>
+        <div class="perm-msg">Hoy tomaste 3 pausas.<br>Eso es exactamente lo que necesitabas.<br>Descansa sin culpa esta noche.</div>
+        <button class="perm-action" onclick="show('s-home')">Recibido</button>
+      </div>
+      <div class="config-label">Configuración</div>
+      <div class="config-row">
+        <div class="cr-left"><span class="cr-icon">🔔</span><div><div class="cr-text">Recordatorio diario</div><div class="cr-sub">7:00 PM</div></div></div>
+        <div class="toggle" onclick="this.classList.toggle('off')"></div>
+      </div>
+      <div class="config-row">
+        <div class="cr-left"><span class="cr-icon">📵</span><div><div class="cr-text">Bloquear apps durante pausa</div><div class="cr-sub">Modo sin distracciones</div></div></div>
+        <div class="toggle off" onclick="this.classList.toggle('off')"></div>
+      </div>
+      <div class="stats-mini">
+        <div class="stat-mini"><div class="sm-num">18</div><div class="sm-label">pausas este mes</div></div>
+        <div class="stat-mini"><div class="sm-num">6.2h</div><div class="sm-label">tiempo en calma</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="show('s-home');setNav(this)">
+      <i class="ti ti-home nav-icon"></i><span class="nav-label">Inicio</span>
+    </div>
+    <div class="nav-item" onclick="show('s-pausa');setNav(this)">
+      <i class="ti ti-leaf nav-icon"></i><span class="nav-label">Pausa</span>
+    </div>
+    <div class="nav-item" onclick="show('s-diario');setNav(this)">
+      <i class="ti ti-notebook nav-icon"></i><span class="nav-label">Diario</span>
+    </div>
+    <div class="nav-item" onclick="show('s-permiso');setNav(this)">
+      <i class="ti ti-bell nav-icon"></i><span class="nav-label">Permiso</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map={
+    's-home':0,'s-pausa':1,'s-activa':1,'s-diario':2,'s-permiso':3
+  };
+  const navs=document.querySelectorAll('.nav-item');
+  navs.forEach(n=>n.classList.remove('active'));
+  const idx=map[id];
+  if(idx!==undefined) navs[idx].classList.add('active');
+}
+function setNav(el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+function selAct(el){
+  document.querySelectorAll('.act-item').forEach(a=>{a.classList.remove('sel')});
+  el.classList.add('sel');
+}
+function selTimer(el){
+  document.querySelectorAll('.timer-opt').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function selMood(el){
+  document.querySelectorAll('.mood-opt').forEach(m=>m.classList.remove('sel'));
+  el.classList.add('sel');
+}
+let t=300,interval;
+function startTimer(){
+  clearInterval(interval);
+  interval=setInterval(()=>{
+    if(t<=0){clearInterval(interval);return;}
+    t--;
+    const m=Math.floor(t/60),s=t%60;
+    const el=document.getElementById('timer-display');
+    if(el) el.textContent=m+':'+(s<10?'0':'')+s;
+  },1000);
+}
+document.getElementById('s-activa').addEventListener('transitionend',startTimer);
+setTimeout(startTimer,100);
+</script>
